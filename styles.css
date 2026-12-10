@@ -1,0 +1,266 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-abyss: var(--abyss);
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Deep-ocean theme: the site is dark by design, so :root and .dark share one palette. */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 0.5rem;
+  --background: oklch(0.13 0.035 240);
+  --foreground: oklch(0.97 0.01 220);
+  --card: oklch(0.2 0.045 238 / 58%);
+  --card-foreground: oklch(0.97 0.01 220);
+  --popover: oklch(0.18 0.04 240);
+  --popover-foreground: oklch(0.97 0.01 220);
+  --primary: oklch(0.8 0.11 205);
+  --primary-foreground: oklch(0.15 0.04 240);
+  --secondary: oklch(0.26 0.05 235);
+  --secondary-foreground: oklch(0.97 0.01 220);
+  --muted: oklch(0.24 0.04 238);
+  --muted-foreground: oklch(0.78 0.035 225);
+  --accent: oklch(0.3 0.06 220);
+  --accent-foreground: oklch(0.97 0.01 220);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.78 0.15 160);
+  --border: oklch(0.85 0.05 215 / 16%);
+  --input: oklch(0.85 0.05 215 / 22%);
+  --ring: oklch(0.8 0.11 205);
+  --abyss: oklch(0.07 0.03 245);
+  --ray: oklch(0.9 0.08 200 / 9%);
+  --bubble: oklch(0.95 0.04 210 / 55%);
+  --chart-1: oklch(0.8 0.11 205);
+  --chart-2: oklch(0.7 0.12 185);
+  --chart-3: oklch(0.6 0.1 230);
+  --chart-4: oklch(0.82 0.1 160);
+  --chart-5: oklch(0.75 0.1 250);
+  --sidebar: oklch(0.16 0.04 240);
+  --sidebar-foreground: oklch(0.97 0.01 220);
+  --sidebar-primary: oklch(0.8 0.11 205);
+  --sidebar-primary-foreground: oklch(0.15 0.04 240);
+  --sidebar-accent: oklch(0.26 0.05 235);
+  --sidebar-accent-foreground: oklch(0.97 0.01 220);
+  --sidebar-border: oklch(0.85 0.05 215 / 16%);
+  --sidebar-ring: oklch(0.8 0.11 205);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Ocean scene ---------- */
+
+@utility ocean-drift {
+  animation: ocean-drift 26s ease-in-out infinite alternate;
+}
+
+@utility ocean-rays {
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0 6%,
+    var(--ray) 9% 12%,
+    transparent 15% 24%,
+    var(--ray) 27% 29%,
+    transparent 32% 40%
+  );
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  mix-blend-mode: screen;
+  animation: ocean-rays 14s ease-in-out infinite alternate;
+}
+
+@utility ocean-caustics {
+  background-image:
+    radial-gradient(ellipse 40% 30% at 30% 20%, var(--ray), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 70% 35%, var(--ray), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 50% 70%, var(--ray), transparent 70%);
+  animation: ocean-caustics 18s ease-in-out infinite alternate;
+}
+
+@utility ocean-vignette {
+  background-image: radial-gradient(ellipse at center, transparent 45%, var(--abyss) 130%);
+}
+
+@utility ocean-bubble {
+  position: absolute;
+  bottom: -5vh;
+  border-radius: 9999px;
+  border: 1px solid var(--bubble);
+  background: radial-gradient(circle at 30% 30%, var(--bubble), transparent 60%);
+  animation: bubble-rise linear infinite;
+}
+
+@utility ocean-burst {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid var(--bubble);
+  background: radial-gradient(circle at 30% 30%, var(--bubble), transparent 60%);
+  animation: bubble-burst 1.6s ease-out forwards;
+}
+
+@utility whale-bob {
+  animation: whale-bob 7s ease-in-out infinite;
+}
+
+@utility whale-skin {
+  filter: brightness(0.82) saturate(0.85) contrast(1.05)
+    drop-shadow(0 30px 40px var(--abyss));
+}
+
+@utility fish-swim {
+  animation: fish-swim linear infinite;
+}
+
+@utility fish-wiggle {
+  animation: fish-wiggle 2.4s ease-in-out infinite;
+}
+
+@utility kelp-sway {
+  transform-origin: bottom center;
+  animation: kelp-sway 9s ease-in-out infinite alternate;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+  &[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ocean-drift {
+  from { transform: scale(1.06) translate3d(-1.5%, 0, 0); }
+  to { transform: scale(1.18) translate3d(1.5%, -2%, 0); }
+}
+@keyframes ocean-rays {
+  from { transform: translateX(-6%) skewX(-6deg); opacity: 0.55; }
+  to { transform: translateX(6%) skewX(5deg); opacity: 1; }
+}
+@keyframes ocean-caustics {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.5; }
+  to { transform: translate3d(4%, 3%, 0) scale(1.15); opacity: 1; }
+}
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.8; }
+  50% { transform: translate3d(18px, -55vh, 0); }
+  100% { transform: translate3d(-12px, -112vh, 0); opacity: 0; }
+}
+@keyframes bubble-burst {
+  from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; }
+  to { transform: translate3d(var(--bx, 0px), -180px, 0) scale(1.1); opacity: 0; }
+}
+@keyframes whale-bob {
+  0%, 100% { transform: translateY(-10px) rotate(-1.2deg); }
+  50% { transform: translateY(12px) rotate(1.2deg); }
+}
+@keyframes fish-swim {
+  from { transform: translate3d(115vw, 0, 0); }
+  to { transform: translate3d(-45vw, -6vh, 0); }
+}
+@keyframes fish-wiggle {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(8px) rotate(1.5deg); }
+}
+@keyframes kelp-sway {
+  from { transform: skewX(-3deg) scaleY(1); }
+  to { transform: skewX(3.5deg) scaleY(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ocean-drift, .ocean-rays, .ocean-caustics, .ocean-bubble, .whale-bob,
+  .fish-swim, .fish-wiggle, .kelp-sway {
+    animation: none;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
